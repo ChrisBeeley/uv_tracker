@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-23">
+<meta name="dcterms.date" content="2026-12-24">
 
 <title>Clear sky UV graph</title>
 <style>
@@ -39,7 +39,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-248fade2a3c79fe96f28e5f50e205835.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0864e7b09058ea95a30d0aed4f15581e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -95,7 +95,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">23 December 2026</p>
+      <p class="date">24 December 2026</p>
     </div>
   </div>
   
@@ -107,7 +107,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="cell">
+<div class="cell" data-original.code="[&quot;&quot;,&quot;library(httr)&quot;,&quot;library(jsonlite)&quot;,&quot;library(ggplot2)&quot;,&quot;library(lubridate)&quot;,&quot;&quot;,&quot;api_key <- Sys.getenv(&quot;MY_API_KEY_ENV&quot;)&quot;,&quot;&quot;,&quot;# api_key <- readLines(&quot;api-key&quot;)&quot;,&quot;&quot;,&quot;# Set up the headers&quot;,&quot;my_headers <- add_headers(&quot;,&quot;  &quot;x-access-token&quot; = api_key,&quot;,&quot;  &quot;Content-Type&quot; = &quot;application/json&quot;&quot;,&quot;)&quot;,&quot;&quot;,&quot;# Define the URL&quot;,&quot;url <- &quot;https://api.openuv.io/api/v1/forecast?lat=52.98&amp;lng=-1.16&amp;alt=100&amp;dt=&quot;&quot;,&quot;&quot;,&quot;# Make the GET request&quot;,&quot;response <- GET(url, my_headers)&quot;,&quot;&quot;,&quot;# Check the status code and content&quot;,&quot;if (status_code(response) == 200) {&quot;,&quot;  # Parse the JSON response&quot;,&quot;  result <- fromJSON(content(response, &quot;text&quot;, encoding = &quot;UTF-8&quot;))&quot;,&quot;  #print(result)&quot;,&quot;} else {&quot;,&quot;  # Handle errors&quot;,&quot;  print(paste(&quot;Error:&quot;, status_code(response), content(response, &quot;text&quot;)))&quot;,&quot;}&quot;,&quot;&quot;,&quot;#print(str(response))&quot;,&quot;&quot;,&quot;df <- result$result |>&quot;,&quot;    dplyr::mutate(uv_time = ymd_hms(uv_time))&quot;,&quot; &quot;,&quot;library(scales) # Needed for better date/time formatting&quot;,&quot;&quot;,&quot;df <- result$result |> dplyr::mutate(uv_time = ymd_hms(uv_time)) &quot;,&quot;&quot;,&quot;# Create the plot&quot;,&quot;df |> ggplot(aes(x = uv_time, y = uv, group = 1)) + &quot;,&quot;  geom_point(color = &quot;orange&quot;) + &quot;,&quot;  geom_line(color = &quot;darkgrey&quot;) +&quot;,&quot;  # Detailed X-axis configuration&quot;,&quot;  scale_x_datetime(&quot;,&quot;    date_breaks = &quot;1 hour&quot;,          # Adds a label every hour&quot;,&quot;    date_labels = &quot;%H:%M&quot;,           # Shows time as 13:00, 14:00, etc.&quot;,&quot;    minor_breaks = &quot;30 mins&quot;         # Adds small grid lines every 30 mins&quot;,&quot;  ) +&quot;,&quot;  labs(&quot;,&quot;    title = paste(&quot;Detailed UV Forecast for&quot;, format(Sys.Date(), &quot;%d %B %Y&quot;)),&quot;,&quot;    x = &quot;Time (24h Format)&quot;,&quot;,&quot;    y = &quot;UV Index&quot;&quot;,&quot;  ) +&quot;,&quot;  theme_minimal() +&quot;,&quot;  theme(axis.text.x = element_text(angle = 45, vjust = 0.5)) # Tilts text for better fit&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
